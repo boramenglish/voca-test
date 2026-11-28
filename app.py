@@ -232,7 +232,7 @@ if ss.page == 'main':
         grade = st.selectbox("📚 학년을 선택하세요", GRADES, index=default_idx)
         ss.selected_grade = grade
         words = load_words(SHEET_URLS[grade])
-        st.markdown(f"<p style='text-align:center; color:#666; margin-top:15px;'>🍃 등록된 어휘: {len(words)}개</p>", unsafe_allow_html=True)
+        st.markdown("<div style='margin-top:15px;'></div>", unsafe_allow_html=True)
 
         if st.button("📖 연습하기", use_container_width=True):
             if len(words) >= 4:
@@ -242,7 +242,7 @@ if ss.page == 'main':
             else:
                 st.error("단어를 불러오지 못했습니다. 잠시 후 다시 시도하세요.")
 
-        if st.button("📝 출구 시험 보기", use_container_width=True):
+        if st.button("📝 출구 시험 응시", use_container_width=True):
             if len(words) >= EXAM_TOTAL and len(set(words.values())) >= EXAM_OPTS:
                 start_exam(grade, words)
                 st.rerun()
